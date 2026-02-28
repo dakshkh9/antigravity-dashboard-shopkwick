@@ -1,0 +1,102 @@
+{
+    "name": "Sync Google Sheets to Supabase",
+    "nodes": [
+        {
+            "parameters": {},
+            "id": "e45a201c-d762-4b2d-9669-eecfc6f1c422",
+            "name": "Manual Trigger",
+            "type": "n8n-nodes-base.manualTrigger",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "operation": "read",
+                "documentId": {
+                    "__rl": true,
+                    "value": "1620reFgVzPr6zkuyv8HuGbsXDmqQUc9-PNv8_O6eWng",
+                    "mode": "id"
+                },
+                "sheetName": {
+                    "__rl": true,
+                    "value": "skincare_sales_dataset",
+                    "mode": "id"
+                },
+                "options": {}
+            },
+            "id": "2ea7713f-a386-444a-b50a-e275218fcbb4",
+            "name": "Google Sheets",
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4.7,
+            "position": [
+                450,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "jsCode": "return items.map(item => ({\n  json: item.json\n}));"
+            },
+            "id": "7dc1a9ff-35b9-4670-afcd-91544a478b27",
+            "name": "Format for DB",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                650,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "tableId": "google_sheets_sync",
+                "dataMode": "autoMapInputData"
+            },
+            "id": "8a0c4f8d-db96-4191-87a4-0994f31c2c31",
+            "name": "Supabase",
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                850,
+                300
+            ]
+        }
+    ],
+    "connections": {
+        "Manual Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Google Sheets",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Google Sheets": {
+            "main": [
+                [
+                    {
+                        "node": "Format for DB",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Format for DB": {
+            "main": [
+                [
+                    {
+                        "node": "Supabase",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    }
+}

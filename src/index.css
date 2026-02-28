@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #F4F2FF;
+    --card-bg: #FFFFFF;
+    --sidebar-bg: #F8F7FF;
+
+    --accent-purple-1: #7B2FBE;
+    --accent-purple-2: #9D4EDD;
+    --accent-purple-3: #C77DFF;
+
+    --accent-orange: #FF6B35;
+    --accent-pink: #F72585;
+    --accent-teal: #22D3A5;
+    --accent-yellow: #FBBF24;
+
+    --text-primary: #1A1A24;
+    --text-secondary: #6B7280;
+    --border: rgba(0, 0, 0, 0.1);
+  }
+
+  .dark {
+    --background: #13111A;
+    --card-bg: #1C1929;
+    --sidebar-bg: #17142B;
+
+    --text-primary: #F0EEFF;
+    --text-secondary: #8884A8;
+    --border: rgba(255, 255, 255, 0.07);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-[color:var(--border)];
+  }
+
+  body {
+    @apply bg-background text-[color:var(--text-primary)] font-sans antialiased;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-purple-2);
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-purple-3);
+}
+
+/* Date input: hide the browser-default calendar picker icon and replace with themed one */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 2px;
+  filter: invert(0.6) sepia(1) saturate(5) hue-rotate(240deg);
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8) sepia(1) saturate(3) hue-rotate(240deg);
+}
+
+input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  color: var(--text-primary);
+}
+
+input[type="date"]::-webkit-datetime-edit-text {
+  color: var(--text-secondary);
+  padding: 0 2px;
+}
+
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+  color: var(--text-primary);
+}
+
+input[type="date"]:focus::-webkit-datetime-edit-month-field,
+input[type="date"]:focus::-webkit-datetime-edit-day-field,
+input[type="date"]:focus::-webkit-datetime-edit-year-field {
+  color: var(--accent-purple-3);
+  background: transparent;
+}
